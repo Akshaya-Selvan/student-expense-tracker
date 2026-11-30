@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Expense Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>Student Expense Tracker</h1>
+    <p>Manage your expenses easily</p>
+</header>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/admin/login">Admin</a>
+</nav>
+
+<div class="container">
+
+    <h2>Expense Dashboard</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Today's Spending</h3>
+            <p>₹{{ daily_total }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Monthly Spending</h3>
+            <p>₹{{ monthly_total }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Remaining Budget</h3>
+            <p>₹{{ remaining }}</p>
+        </div>
+    </div>
+
+    <h2>Add New Expense</h2>
+
+    <form action="/add" method="POST">
+        <input type="number" step="0.01" name="amount"
+               placeholder="Amount" required>
+
+        <input type="text" name="description"
+               placeholder="Description" required>
+
+        <select name="category" required>
+            {% for category in categories %}
+            <option value="{{ category.id }}">
+                {{ category.name }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <input type="date" name="date" value="{{ today }}" required>
+
+        <button type="submit">Add Expense</button>
+    </form>
+
+    <h2>Monthly Budget</h2>
+
+    <form action="/budget" method="POST">
+        <input type="number" step="0.01" name="budget"
+               placeholder="Enter monthly budget"
+               value="{{ budget }}" required>
+        <button type="submit">Update Budget</button>
+    </form>
+
+    <h2>Expense History</h2>
+
+    <table>
+        <tr>
+            <th>Date</th>
+            <th>Description</th>
+            <th>Category</th>
+            <th>Amount</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for expense in expenses %}
+        <tr>
+            <td>{{ expense.expense_date }}</td>
+            <td>{{ expense.description }}</td>
+            <td>{{ expense.category_name }}</td>
+            <td>₹{{ expense.amount }}</td>
+            <td>
+                <a href="/edit/{{ expense.id }}">Edit</a>
+                <form action="/delete/{{ expense.id }}" method="POST">
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h2>Category-wise Spending</h2>
+
+    {% for item in category_totals %}
+    <p>{{ item.name }} : ₹{{ item.total }}</p>
+    {% endfor %}
+
+</div>
+
+<footer>
+    <p>Student Expense Tracker | Mini Project</p>
+</footer>
+
+</body>
+</html>

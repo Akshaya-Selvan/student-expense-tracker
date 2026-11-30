@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>Admin Dashboard</h1>
+    <p>Manage Student Expense Tracker</p>
+</header>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/admin/logout">Logout</a>
+</nav>
+
+<div class="container">
+
+    <h2>Expense Overview</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Total Expenses</h3>
+            <p>{{ total }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Spending</h3>
+            <p>₹{{ spending }}</p>
+        </div>
+    </div>
+
+    <h2>Manage Categories</h2>
+
+    <form action="/admin/category" method="POST">
+        <input type="text" name="name"
+               placeholder="Enter new category" required>
+        <button type="submit">Add Category</button>
+    </form>
+
+    <h2>Category Details</h2>
+
+    <table>
+        <tr>
+            <th>Category</th>
+            <th>Number of Expenses</th>
+        </tr>
+
+        {% for category in categories %}
+        <tr>
+            <td>{{ category.name }}</td>
+            <td>{{ category.count }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h2>Category-wise Reports</h2>
+
+    <table>
+        <tr>
+            <th>Category</th>
+            <th>Total Spending</th>
+        </tr>
+
+        {% for report in reports %}
+        <tr>
+            <td>{{ report.name }}</td>
+            <td>₹{{ report.total }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</div>
+
+<footer>
+    <p>Student Expense Tracker - Admin Panel</p>
+</footer>
+
+</body>
+</html>
